@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ÉVA // OS-3.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div id="app-shell">
+    <!-- Barre supérieure -->
+    <header id="top-bar">
+      <div class="brand">
+        <span id="status-dot" class="dot offline"></span>
+        <span class="brand-title">ÉVA <small>G3</small></span>
+      </div>
+
+      <div class="top-actions">
+        <button id="cam-toggle-btn" class="icon-btn" type="button" title="Caméra">📷 <span>Caméra</span></button>
+        <button id="memory-btn" class="icon-btn" type="button" title="Mémoire">🧠 <span>Mémoire</span></button>
+        <button id="settings-btn" class="icon-btn accent" type="button" title="Clé API">⚙️ <span>Clé API</span></button>
+      </div>
+    </header>
+
+    <!-- Zone centrale : Visage d'Éva + Caméra PIP -->
+    <main id="stage">
+      <div id="camera-pip" class="hidden">
+        <video id="webcam" autoplay playsinline muted></video>
+        <span class="cam-badge">LIVE VISION</span>
+      </div>
+
+      <div id="face-wrapper">
+        <div id="face-container" class="emotion-neutral" role="button" tabindex="0" aria-label="Parler à Éva">
+          <div class="visor-glow"></div>
+          <div class="eyes-row">
+            <div class="eye left">
+              <div class="eyelid"></div>
+              <div class="pupil"><div class="shine"></div></div>
+            </div>
+            <div class="eye right">
+              <div class="eyelid"></div>
+              <div class="pupil"><div class="shine"></div></div>
+            </div>
+          </div>
+          <div class="mouth-box">
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div id="mic-hint">Appuie sur le visage pour parler</div>
+      </div>
+
+      <!-- Sous-titres & réponses -->
+      <div id="dialogue-box">
+        <div id="user-bubble" class="bubble user hidden"></div>
+        <div id="eva-bubble" class="bubble eva">Bonjour, je suis Éva. Configure ta clé API Gemini 3 pour démarrer.</div>
+      </div>
+    </main>
+
+    <!-- Barre d'état & saisie texte -->
+    <footer id="bottom-bar">
+      <div id="status-bar">En attente de configuration...</div>
+      <form id="text-input-bar">
+        <input
+          id="chat-text-input"
+          type="text"
+          placeholder="Écris un message à Éva..."
+          autocomplete="off"
+        />
+        <button id="send-btn" type="submit" aria-label="Envoyer">➤</button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Modale Clé API Gemini 3 -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Configuration Gemini 3</h2>
+        <button id="close-settings-btn" class="close-x" type="button">✕</button>
+      </div>
+      <p class="modal-desc">Colle ta clé API Google AI Studio. Elle reste stockée localement sur ton appareil.</p>
+
+      <label for="api-key-input">Clé API Gemini</label>
+      <input id="api-key-input" type="password" placeholder="AIzaSy..." autocomplete="off" />
+
+      <label for="model-select">Modèle compatible 3.0</label>
+      <select id="model-select">
+        <option value="gemini-3-flash-preview">gemini-3-flash-preview (Rapide)</option>
+        <option value="gemini-flash-latest">gemini-flash-latest (Auto)</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="save-settings-btn" class="btn-primary" type="button">Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Mémoire -->
+  <div id="memory-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Mémoire d'Éva</h2>
+        <button id="close-memory-btn" class="close-x" type="button">✕</button>
+      </div>
+      <div id="memory-list">Aucun souvenir enregistré pour le moment.</div>
+      <div class="modal-actions">
+        <button id="clear-memory-btn" class="btn-danger" type="button">Tout effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="eva.js"></script>
+</body>
+</html>

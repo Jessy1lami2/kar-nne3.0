@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÉVA // OS-3.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div id="app-shell">
+    <header id="top-bar">
+      <div class="brand">
+        <span id="conn-dot" class="dot offline" title="Déconnecté"></span>
+        <span>ÉVA</span>
+        <small>OS-3.0</small>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-camera" class="icon-btn" type="button" title="Activer ou couper la caméra">
+          <span>Caméra</span>
+        </button>
+        <button id="btn-memory" class="icon-btn" type="button" title="Voir la mémoire d'Éva">
+          <span>Mémoire</span>
+        </button>
+        <button id="btn-settings" class="icon-btn accent" type="button" title="Configurer la clé API et le modèle">
+          <span>Clé API</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <div id="camera-pip" class="hidden">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <span class="cam-badge">CAM LIVE</span>
+      </div>
+
+      <div id="face-wrapper">
+        <div id="face-container" class="emotion-neutral" role="button" tabindex="0" aria-label="Parler à Éva">
+          <div class="eyes-row">
+            <div class="eye" id="eye-left">
+              <div class="eyelid"></div>
+              <div class="pupil">
+                <div class="shine"></div>
+              </div>
+            </div>
+            <div class="eye" id="eye-right">
+              <div class="eyelid"></div>
+              <div class="pupil">
+                <div class="shine"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mouth-box">
+            <div class="mouth" id="mouth"></div>
+          </div>
+        </div>
+        <p id="mic-hint">Appuie sur le visage pour parler</p>
+      </div>
+
+      <section id="dialogue-box" aria-live="polite">
+        <div class="bubble eva">Bonjour, je suis Éva. Configure ta clé API Gemini pour démarrer.</div>
+      </section>
+    </main>
+
+    <footer id="bottom-bar">
+      <div id="status-bar">CLÉ API REQUISE • CLIQUE SUR CLÉ API</div>
+      <form id="text-input-bar">
+        <input
+          id="chat-text-input"
+          type="text"
+          placeholder="Écris un message à Éva..."
+          autocomplete="off"
+        />
+        <button id="send-btn" type="submit" aria-label="Envoyer">➤</button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Modale Clé API & Modèle -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title">Configuration Gemini</h2>
+        <button id="close-settings" class="close-x" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p class="modal-desc">Entre ta clé API Google AI Studio et choisis un modèle Gemini.</p>
+
+      <label for="api-key-input">Clé API Gemini</label>
+      <input id="api-key-input" type="password" placeholder="AIza..." autocomplete="off" />
+
+      <label for="model-select">Modèle</label>
+      <select id="model-select">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-flash-latest">gemini-flash-latest</option>
+        <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="save-settings-btn" class="btn-primary" type="button">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Mémoire -->
+  <div id="memory-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="memory-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="memory-title">Mémoire d'Éva</h2>
+        <button id="close-memory" class="close-x" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="memory-list">Aucun souvenir enregistré pour le moment.</div>
+      <div class="modal-actions">
+        <button id="clear-memory-btn" class="btn-danger" type="button">Effacer la mémoire</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="eva.js"></script>
+</body>
+</html>

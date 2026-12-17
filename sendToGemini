@@ -1,0 +1,52 @@
+async function requestGeminiWithRetry(initialModel, bodyPayload) {
+  const fallbackModel =
+    initialModel === "gemini-3-flash-preview"
+      ? "gemini-flash-latest"
+      : "gemini-3-flash-preview";
+  const modelsToTry = [initialModel, fallbackModel];
+  const delaysMs = [1500, 3000, 6000];
+
+  for (const currentModel of modelsToTry) {
+    for (let attempt = 0; attempt <= delaysMs.length; attempt++) {
+      setStatus(
+        attempt === 0
+          ? `RÉFLEXION • ${currentModel.toUpperCase()}...`
+          : `RELANCE ${attempt}/${delaysMs.length} • ${currentModel.toUpperCase()}...`
+      );
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        currentModel
+      )}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      const data = await response.json();
+      const message = data.error?.message || "";
+      const isOverloaded =
+        response.status === 503 ||
+        response.status === 429 ||
+        /high demand/i.test(message);
+
+      if (response.ok) {
+        return { data, usedModel: currentModel };
+      }
+
+      if (!isOverloaded || attempt === delaysMs.length) {
+        if (!isOverloaded) {
+          throw new Error(message || `Erreur HTTP ${response.status}`);
+        }
+        break;
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, delaysMs[attempt]));
+    }
+  }
+
+  throw new Error(
+    "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  );
+}
